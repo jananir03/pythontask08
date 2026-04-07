@@ -6,7 +6,7 @@ from functools import reduce
 conn = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="Jaanu863$",
+    password="password",
     port=3306,
     database="final_task"
 )
@@ -23,7 +23,7 @@ class BaseSystem(ABC):
 # User Class
 class User(BaseSystem):
     def __init__(self, name):
-        self.__name = name   # 
+        self.__name = name   
 
     def create_user(self):
         query = "INSERT INTO users (name) VALUES (%s)"
@@ -108,7 +108,7 @@ def total_expense(data):
     print("Total Expense:", total)
 
 
-# Category wise 
+# Category-wise 
 def category_wise(data):
     categories = {x[2] for x in data}
     result = {cat: sum([x[1] for x in data if x[2] == cat]) for cat in categories}
